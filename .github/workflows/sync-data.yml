@@ -1,0 +1,37 @@
+name: Sync Current-Set TFT Data
+
+on:
+  schedule:
+    # 每天台灣時間 06:00 (UTC 22:00) 自動更新當季 MetaTFT + TFTAcademy 資料
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run TFT data sync
+        run: node scripts/sync-data.mjs
+
+      - name: Commit & push updated data
+        run: |
+          git config user.name "tft-bot-sync[bot]"
+          git config user.email "tft-bot-sync[bot]@users.noreply.github.com"
+          git add data/tft-data.json
+          if git diff --staged --quiet; then
+            echo "No data changes detected."
+          else
+            git commit -m "chore(data): sync TFT current-set meta data"
+            git push
+          fi

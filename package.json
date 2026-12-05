@@ -1,0 +1,18 @@
+{
+  "name": "tft-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Free ($0) TFT current-set AI assistant for LINE & Discord powered by MetaTFT, TFTAcademy, Gemini API, and Cloudflare Workers.",
+  "scripts": {
+    "sync": "node scripts/sync-data.mjs",
+    "chat": "node scripts/chat-local.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.114.17"
+  }
+}
