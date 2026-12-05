@@ -6,4 +6,4 @@ compatibility_date = "2025-01-01"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 # 推上 GitHub 後，把下面換成你的 repo raw URL（就能每天自動更新當季資料、免重新部署）：
 # DATA_URL = "https://raw.githubusercontent.com/YOUR_GITHUB_USER/tft-bot/main/data/tft-data.json"
-DATA_URL = ""
+DATA_URL = "https://raw.githubusercontent.com/gracec0403/tft-bot/main/data/tft-data.json"
